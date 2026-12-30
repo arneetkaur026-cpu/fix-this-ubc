@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix This, UBC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">Campus problem board</p>
+    <h1>Fix This, UBC</h1>
+    <p class="lead">Share a problem you have noticed on campus, then upvote the ones that matter to you.</p>
+    <!-- This note must stay visible: the site is unofficial and data is local. -->
+    <p class="notice" role="note">
+      This is a student prototype, not an official UBC service. Your data stays in this browser only.
+    </p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="submit-heading">
+      <h2 id="submit-heading">Submit a problem</h2>
+      <p class="hint">New problems start with the status Submitted.</p>
+
+      <form id="problem-form" novalidate>
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" maxlength="120" autocomplete="off" placeholder="Short name for the problem">
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4" maxlength="600" placeholder="What is wrong, and where is it?"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">Choose a category</option>
+            <option value="Accessibility">Accessibility</option>
+            <option value="Facilities">Facilities</option>
+            <option value="Food">Food</option>
+            <option value="Housing">Housing</option>
+            <option value="Safety">Safety</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <!-- The form message is filled with textContent, never HTML. -->
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-primary">Submit problem</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-heading">
+      <h2 id="list-heading">Campus problems</h2>
+      <p class="hint">Search, filter, and sort the list. Sample problems are labelled as examples.</p>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Search</label>
+          <input id="search" type="search" placeholder="Search title or description" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="filter-category">Filter by category</label>
+          <select id="filter-category">
+            <option value="">All categories</option>
+            <option value="Accessibility">Accessibility</option>
+            <option value="Facilities">Facilities</option>
+            <option value="Food">Food</option>
+            <option value="Housing">Housing</option>
+            <option value="Safety">Safety</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sort">Sort</label>
+          <select id="sort">
+            <option value="newest">Newest</option>
+            <option value="votes">Most votes</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="results-note" class="results-note" aria-live="polite"></p>
+
+      <!-- Problem cards are created in JavaScript. User text is never inserted as HTML. -->
+      <ul id="problem-list" class="problem-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Fix This, UBC is a class prototype. It does not send reports to the university.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

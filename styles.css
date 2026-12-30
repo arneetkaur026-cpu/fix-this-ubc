@@ -1,0 +1,346 @@
+/* Clean navy look that also works on phones. */
+
+:root {
+  --navy: #0b2545;
+  --navy-deep: #07182e;
+  --navy-mid: #163a63;
+  --blue: #1d4e89;
+  --gold: #d4a017;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #122033;
+  --muted: #4d5d73;
+  --line: #d5deea;
+  --danger: #9b2c2c;
+  --ok: #1f6b4a;
+  --shadow: 0 10px 24px rgba(11, 37, 69, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+label,
+button,
+input,
+select,
+textarea,
+.eyebrow,
+.notice,
+.badge,
+.status,
+.meta,
+.btn,
+.results-note,
+.form-message,
+.hint,
+.site-footer,
+.vote-count {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.site-header,
+main,
+.site-footer {
+  width: min(920px, calc(100% - 2rem));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.site-header {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #c9d7ea;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.lead {
+  margin: 0 0 1rem;
+  color: #e4edf7;
+}
+
+.notice {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: var(--navy-deep);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+main {
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  margin: 0 0 0.35rem;
+  color: var(--navy);
+  font-size: 1.3rem;
+}
+
+.hint,
+.results-note {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+label {
+  font-weight: 650;
+  color: var(--navy);
+  font-size: 0.92rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #b7c5d8;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: var(--text);
+  background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+  outline: 3px solid #9ec1ea;
+  outline-offset: 1px;
+}
+
+.form-message {
+  min-height: 1.4rem;
+  margin: 0 0 0.8rem;
+  font-size: 0.95rem;
+}
+
+.form-message.error {
+  color: var(--danger);
+}
+
+.form-message.success {
+  color: var(--ok);
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: var(--navy-mid);
+}
+
+.toolbar {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.problem-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.problem-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+  background: #fbfdff;
+}
+
+.problem-card.is-example {
+  border-color: #e0c56e;
+  background: #fffdf6;
+}
+
+.card-top,
+.card-meta,
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.card-top {
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.problem-title {
+  margin: 0 0 0.4rem;
+  color: var(--navy);
+  font-size: 1.1rem;
+}
+
+.problem-description {
+  margin: 0 0 0.8rem;
+  white-space: pre-wrap;
+}
+
+.badge,
+.status {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-example {
+  background: #f4e3a1;
+  color: #5a4300;
+}
+
+.badge-category {
+  background: #e6eef8;
+  color: var(--navy-mid);
+}
+
+.status-submitted {
+  background: #e8eef5;
+  color: var(--navy);
+}
+
+.status-explored {
+  background: #dceafc;
+  color: #1a4d86;
+}
+
+.status-prototype {
+  background: #d9f0e4;
+  color: #1b5c40;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.vote-count {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.btn-vote {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--navy);
+}
+
+.btn-vote.is-voted {
+  background: var(--navy);
+  color: #fff;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.site-footer {
+  margin-bottom: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Wider screens: put the three filters side by side. */
+@media (min-width: 720px) {
+  .toolbar {
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: end;
+  }
+
+  .btn-primary {
+    width: auto;
+  }
+}
+
+/* Small phones: keep padding comfortable and buttons easy to tap. */
+@media (max-width: 480px) {
+  .site-header,
+  main,
+  .site-footer {
+    width: calc(100% - 1.2rem);
+  }
+
+  .site-header,
+  .panel,
+  .problem-card {
+    padding: 1rem;
+  }
+
+  .btn,
+  .btn-vote {
+    min-height: 44px;
+  }
+}
